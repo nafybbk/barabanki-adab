@@ -11,8 +11,10 @@ const AdminAuth = {
   async isAdmin() {
     try {
       await AdabAuth.rpc("adab_list_pending_bazms", {});
+      this.lastError = "";
       return true;
-    } catch {
+    } catch (e) {
+      this.lastError = (e && e.message) || "UNKNOWN";
       return false;
     }
   },
@@ -37,7 +39,7 @@ const AdminAuth = {
         return;
       }
       const user = AdabAuth.currentUser();
-      msg.textContent = ((user && user.email) || "Ye account") + ": admin access nahi mila. ";
+      msg.textContent = ((user && user.email) || "Ye account") + ": admin access nahi mila (" + this.lastError + "). ";
       const retry = document.createElement("a");
       retry.href = "#";
       retry.textContent = "Doosre account se koshish karein";

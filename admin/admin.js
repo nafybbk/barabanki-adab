@@ -31,15 +31,8 @@ function getMergedData() {
 }
 
 // ---- LOGIN GATE ----
-function tryLogin() {
-  const pw = document.getElementById("admin-password").value;
-  if (AdminAuth.login(pw)) showAdminShell();
-  else document.getElementById("login-error").textContent = "Password ghalat hai.";
-}
 function adminLogout() {
   AdminAuth.logout();
-  document.getElementById("admin-shell").style.display = "none";
-  document.getElementById("login-gate").style.display = "flex";
 }
 function showAdminShell() {
   document.getElementById("login-gate").style.display = "none";
@@ -419,13 +412,6 @@ function saveCityTab() {
 }
 
 // ---- SETTINGS TAB ----
-function changePassword() {
-  const pw = document.getElementById("new-password").value;
-  if (!pw || pw.length < 4) { alert("Password kam az kam 4 characters ka hona chahiye."); return; }
-  AdminAuth.setPassword(pw);
-  document.getElementById("new-password").value = "";
-  flashSaved("password-saved-msg");
-}
 function exportData() {
   const overrides = getOverrides();
   const posts = JSON.parse(localStorage.getItem("bazm_shagird_posts") || "[]");
@@ -487,8 +473,5 @@ function initAdminPanel() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (AdminAuth.isLoggedIn()) showAdminShell();
-  document.getElementById("admin-password").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") tryLogin();
-  });
+  AdminAuth.gate("admin-google-btn", "login-error", showAdminShell);
 });

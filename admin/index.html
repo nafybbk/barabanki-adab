@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Panel — Bazm-e-Aziz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,15 +18,9 @@
   <div class="admin-login-box">
     <div class="h-urdu" style="font-size:30px; text-align:center; margin-bottom:6px;">بزم عزیز</div>
     <h2 style="text-align:center; margin-bottom:24px;">Admin Panel</h2>
-    <div class="field">
-      <label>Password</label>
-      <input type="password" id="admin-password" placeholder="Apna admin password daalein">
-    </div>
-    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="tryLogin()">Login</button>
+    <p class="muted" style="text-align:center; margin-bottom:14px;">Admin Google account se sign in karein</p>
+    <div id="admin-google-btn" style="display:flex; justify-content:center;"></div>
     <p id="login-error" style="color:#a33; font-size:13px; margin-top:12px; text-align:center;"></p>
-    <p class="muted" style="font-size:12px; text-align:center; margin-top:18px;">
-      Default password: <code>naseer2026</code> — login ke baad Settings mein badal lein.
-    </p>
   </div>
 </div>
 
@@ -272,13 +267,6 @@
         <h1>Settings</h1>
 
         <div class="admin-card">
-          <h3>Admin Password Badlein</h3>
-          <div class="field"><label>Naya Password</label><input type="password" id="new-password"></div>
-          <button class="btn btn-primary" onclick="changePassword()">Password Update Karein</button>
-          <span id="password-saved-msg" class="saved-msg"></span>
-        </div>
-
-        <div class="admin-card">
           <h3>Data Backup</h3>
           <p class="muted" style="font-size:14px; margin-bottom:14px;">
             Poori website ki tafseel (edits, poems, shagird posts) ek file mein
@@ -321,9 +309,9 @@
 
 <script src="../assets/js/data.js?v=17"></script>
 <script src="../assets/js/media-hub.js?v=17"></script>
-<script src="../assets/js/auth.js?v=17"></script>
-<script src="auth.js"></script>
-<script src="admin.js"></script>
-<script src="bazm-approvals.js?v=17"></script>
+<script src="../assets/js/auth.js?v=18"></script>
+<script src="auth.js?v=18"></script>
+<script src="admin.js?v=18"></script>
+<script src="bazm-approvals.js?v=18"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gallery Upload — Bazm-e-Aziz</title>
 <meta name="theme-color" content="#5c1a1b">
@@ -23,14 +24,10 @@
   </p>
 
   <!-- Login gate (admin password) -->
-  <div class="card" id="login-box" style="margin-top:24px; display:none;">
-    <p style="font-family:var(--font-ui); font-size:14px; margin-bottom:12px;">Upload ke liye admin password daalein:</p>
-    <div style="display:flex; gap:10px;">
-      <input type="password" id="pw-input" placeholder="Password"
-             style="flex:1; padding:10px 14px; border-radius:8px; border:1px solid rgba(0,0,0,0.2); font-family:var(--font-ui);">
-      <button class="btn btn-primary" id="pw-btn">Login</button>
-    </div>
-    <p id="pw-error" style="color:#a33; font-size:13px; margin-top:10px;"></p>
+  <div class="card" id="login-box" style="margin-top:24px;">
+    <p style="font-family:var(--font-ui); font-size:14px; margin-bottom:12px;">Upload ke liye admin Google account se sign in karein:</p>
+      <div id="upload-google-btn" style="display:flex; justify-content:center;"></div>
+      <p id="pw-error" style="color:#a33; font-size:13px; margin-top:10px;"></p>
   </div>
 
   <!-- Upload UI -->
@@ -61,9 +58,9 @@
 <script src="../assets/js/data.js?v=17"></script>
 <script src="../assets/js/chrome.js?v=17"></script>
 <script src="../assets/js/i18n.js?v=17"></script>
-<script src="../assets/js/auth.js?v=17"></script>
+<script src="../assets/js/auth.js?v=18"></script>
 <script src="../assets/js/auth-widget.js?v=17"></script>
-<script src="../admin/auth.js"></script>
+<script src="../admin/auth.js?v=18"></script>
 <script src="../assets/js/media-hub.js?v=17"></script>
 <script>
   const loginBox = document.getElementById("login-box");
@@ -77,23 +74,12 @@
   let queue = []; // { file, status }
 
   function showUI() {
-    if (AdminAuth.isLoggedIn()) {
-      loginBox.style.display = "none";
-      uploadBox.style.display = "block";
-      if (!MediaHub.isConfigured()) {
-        cfgWarning.innerHTML = "⚠️ Cloudinary abhi set nahi hua — Admin Panel &gt; <strong>Gallery &amp; Media</strong> mein cloud name aur unsigned preset daalein, tab upload chalega.";
-      }
-      loadSharedFiles();
-    } else {
-      loginBox.style.display = "block";
-      uploadBox.style.display = "none";
+    loginBox.style.display = "none";
+    uploadBox.style.display = "block";
+    if (!MediaHub.isConfigured()) {
+      cfgWarning.innerHTML = "⚠️ Cloudinary abhi set nahi hua — Admin Panel &gt; <strong>Gallery &amp; Media</strong> mein cloud name aur unsigned preset daalein, tab upload chalega.";
     }
-  }
-  document.getElementById("pw-btn").addEventListener("click", tryLogin);
-  document.getElementById("pw-input").addEventListener("keydown", (e) => { if (e.key === "Enter") tryLogin(); });
-  function tryLogin() {
-    if (AdminAuth.login(document.getElementById("pw-input").value)) showUI();
-    else document.getElementById("pw-error").textContent = "Password ghalat hai.";
+    loadSharedFiles();
   }
 
   // ---- File picking / drag-drop ----
@@ -169,7 +155,7 @@
     uploadBtn.disabled = !queue.some((q) => q.status === "taiyar");
   });
 
-  showUI();
+  AdminAuth.gate("upload-google-btn", "pw-error", showUI);
 </script>
 </body>
 </html>

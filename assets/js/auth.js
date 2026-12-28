@@ -192,8 +192,12 @@ const AdabPinAuth = {
 // put our own Urdu label text next to it, the button itself stays as
 // Google renders it.
 let _adabGsiInitialized = false;
+// Google allows one callback per page, so every button registers its
+// handlers here and all of them run after a sign-in.
+const _adabGsiHandlers = {};
 
 function initGoogleSignIn(containerId, onSuccess, onError) {
+  _adabGsiHandlers[containerId] = { onSuccess, onError };
   function render() {
     if (!window.google || !google.accounts || !google.accounts.id) { setTimeout(render, 200); return; }
     if (!_adabGsiInitialized) {
@@ -202,9 +206,9 @@ function initGoogleSignIn(containerId, onSuccess, onError) {
         callback: async (response) => {
           try {
             const user = await AdabAuth.signInWithGoogleIdToken(response.credential);
-            onSuccess(user);
+            Object.values(_adabGsiHandlers).forEach((h) => h.onSuccess(user));
           } catch (err) {
-            onError(err);
+            Object.values(_adabGsiHandlers).forEach((h) => h.onError(err));
           }
         },
       });

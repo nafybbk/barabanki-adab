@@ -1,7 +1,7 @@
 // ============================================================
 // BAZM APPROVALS tab — approve/reject user-created Bazms. Needs
 // the admin's OWN Google sign-in (checked server-side against the
-// adab_admins table) — separate from the plain-password AdminAuth
+// adab_admins table) — separate in the same way as the AdminAuth
 // gate that protects the rest of this panel.
 // ============================================================
 
@@ -24,7 +24,7 @@ async function renderBazmApprovals() {
   }
 
   loginEl.innerHTML = `<p class="muted" style="margin-bottom:12px;">Signed in as ${escapeHtmlBA(AdabAuth.currentUser().email)} · <a href="#" id="bazm-approval-logout">Logout</a></p>`;
-  document.getElementById("bazm-approval-logout").onclick = (e) => { e.preventDefault(); AdabAuth.logout(); renderBazmApprovals(); };
+  document.getElementById("bazm-approval-logout").onclick = (e) => { e.preventDefault(); AdminAuth.logout(); };
 
   listEl.innerHTML = `<p class="muted">Loading...</p>`;
   try {
